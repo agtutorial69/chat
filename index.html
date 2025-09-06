@@ -1,0 +1,47 @@
+<html>
+    <head>
+        <title>Chat</title>
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    </head>
+    <body>
+        <h1>Test</h1>
+        <form id = "form">
+            <input type = "text" placeholder="name" id = "name"></input>
+            <input type="text" placeholder="message" id = "message"></input>
+            <button type = "submit">sumbsk</button>
+        </form>
+
+        <div id = "messageArea"></div>
+    </body>
+
+<script  src="/socket.io/socket.io.js"></script>
+<script>
+    let socket = io();
+    let form = document.getElementById('form');
+    let name = document.getElementById('name');
+    let message = document.getElementById('message');
+    let messagearea = document.getElementById('messageArea');
+    form.addEventListener("submit",(e) => {
+        e.preventDefault();
+        if (message.value){
+            socket.emit('send name',name.value);
+            socket.emit('send message',message.value);
+            message.value = ""
+        }
+    });
+    socket.on("send name",(username)=>{
+        let name=document.createElement("p");
+        name.style.backgroundColor = "grey";
+        name.style.width="100%";
+        name.style.textAlign="center";
+        name.style.color="white";
+        name.textContent=username + ":";
+        messagearea.appendChild(name)
+    });
+        socket.on("send message", (chat) => {
+        let chatContent = document.createElement("p");
+        chatContent.textContent = chat;
+        messageArea.appendChild(chatContent);
+    });
+</script>
+</html>
